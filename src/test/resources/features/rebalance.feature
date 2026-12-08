@@ -48,3 +48,15 @@ Feature: Portfolio rebalancing
       | symbol | exact shares | shares |
       | IBM    | 50.00        | 50     |
       | ORCL   | -40.00       | -40    |
+
+  Scenario: TC04 - Fractional shares are truncated to whole shares
+    Given the total asset is 75000
+    And the portfolio holds
+      | symbol | target | current | price |
+      | MSFT   | 55     | 45      | 90    |
+      | HD     | 45     | 55      | 70    |
+    When the portfolio is rebalanced
+    Then the shares to trade are
+      | symbol | exact shares | shares |
+      | MSFT   | 83.33        | 83     |
+      | HD     | -107.14      | -107   |
