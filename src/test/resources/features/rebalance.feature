@@ -72,3 +72,15 @@ Feature: Portfolio rebalancing
       | symbol | exact shares | shares |
       | IBM    | 100.00       | 100    |
       | HD     | -50.00       | -50    |
+
+  Scenario: TC06 - Overweight security results in a sell recommendation
+    Given the total asset is 100000
+    And the portfolio holds
+      | symbol | target | current | price |
+      | AAPL   | 25     | 30      | 50    |
+      | MSFT   | 75     | 70      | 100   |
+    When the portfolio is rebalanced
+    Then the shares to trade are
+      | symbol | exact shares | shares |
+      | AAPL   | -100.00      | -100   |
+      | MSFT   | 50.00        | 50     |
