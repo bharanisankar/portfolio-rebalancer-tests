@@ -1,0 +1,20 @@
+Feature: Portfolio rebalancing
+  The rebalancer works out how many shares to buy or sell so every security reaches its target percentage.
+
+  Scenario: TC01 - Rebalance a portfolio with underweight, overweight and balanced positions
+    Given the total asset is 100000
+    And the portfolio holds
+      | symbol | target | current | price |
+      | IBM    | 20     | 10      | 150   |
+      | MSFT   | 20     | 20      | 90    |
+      | ORCL   | 20     | 30      | 220   |
+      | AAPL   | 20     | 20      | 450   |
+      | HD     | 20     | 20      | 70    |
+    When the portfolio is rebalanced
+    Then the shares to trade are
+      | symbol | exact shares | shares |
+      | IBM    | 66.67        | 66     |
+      | MSFT   | 0.00         | 0      |
+      | ORCL   | -45.45       | -45    |
+      | AAPL   | 0.00         | 0      |
+      | HD     | 0.00         | 0      |
