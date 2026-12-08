@@ -18,3 +18,21 @@ Feature: Portfolio rebalancing
       | ORCL   | -45.45       | -45    |
       | AAPL   | 0.00         | 0      |
       | HD     | 0.00         | 0      |
+
+  Scenario: TC02 - Portfolio already aligned to target weights
+    Given the total asset is 100000
+    And the portfolio holds
+      | symbol | target | current | price |
+      | IBM    | 20     | 20      | 150   |
+      | MSFT   | 20     | 20      | 90    |
+      | ORCL   | 20     | 20      | 220   |
+      | AAPL   | 20     | 20      | 450   |
+      | HD     | 20     | 20      | 70    |
+    When the portfolio is rebalanced
+    Then the shares to trade are
+      | symbol | exact shares | shares |
+      | IBM    | 0.00         | 0      |
+      | MSFT   | 0.00         | 0      |
+      | ORCL   | 0.00         | 0      |
+      | AAPL   | 0.00         | 0      |
+      | HD     | 0.00         | 0      |
