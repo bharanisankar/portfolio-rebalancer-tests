@@ -36,3 +36,15 @@ Feature: Portfolio rebalancing
       | ORCL   | 0.00         | 0      |
       | AAPL   | 0.00         | 0      |
       | HD     | 0.00         | 0      |
+
+  Scenario: TC03 - Exact whole-share division with no remainder
+    Given the total asset is 100000
+    And the portfolio holds
+      | symbol | target | current | price |
+      | IBM    | 60     | 50      | 200   |
+      | ORCL   | 40     | 50      | 250   |
+    When the portfolio is rebalanced
+    Then the shares to trade are
+      | symbol | exact shares | shares |
+      | IBM    | 50.00        | 50     |
+      | ORCL   | -40.00       | -40    |
