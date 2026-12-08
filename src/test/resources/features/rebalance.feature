@@ -60,3 +60,15 @@ Feature: Portfolio rebalancing
       | symbol | exact shares | shares |
       | MSFT   | 83.33        | 83     |
       | HD     | -107.14      | -107   |
+
+  Scenario: TC05 - Underweight security results in a buy recommendation
+    Given the total asset is 100000
+    And the portfolio holds
+      | symbol | target | current | price |
+      | IBM    | 25     | 20      | 50    |
+      | HD     | 75     | 80      | 100   |
+    When the portfolio is rebalanced
+    Then the shares to trade are
+      | symbol | exact shares | shares |
+      | IBM    | 100.00       | 100    |
+      | HD     | -50.00       | -50    |
